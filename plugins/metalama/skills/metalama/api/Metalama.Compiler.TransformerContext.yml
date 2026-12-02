@@ -20,6 +20,7 @@ items:
   - Metalama.Compiler.TransformerContext.ReplaceSyntaxTree(Microsoft.CodeAnalysis.SyntaxTree,Microsoft.CodeAnalysis.SyntaxTree)
   - Metalama.Compiler.TransformerContext.ReportDiagnostic(Microsoft.CodeAnalysis.Diagnostic)
   - Metalama.Compiler.TransformerContext.Resources
+  - Metalama.Compiler.TransformerContext.Services
   langs:
   - csharp
   - vb
@@ -411,6 +412,36 @@ items:
       type: System.String
     content.vb: Public ReadOnly Property OutputPath As String
   overload: Metalama.Compiler.TransformerContext.OutputPath*
+- uid: Metalama.Compiler.TransformerContext.Services
+  commentId: P:Metalama.Compiler.TransformerContext.Services
+  id: Services
+  parent: Metalama.Compiler.TransformerContext
+  langs:
+  - csharp
+  - vb
+  name: Services
+  nameWithType: TransformerContext.Services
+  fullName: Metalama.Compiler.TransformerContext.Services
+  type: Property
+  assemblies:
+  - Metalama.Compiler.Interface
+  namespace: Metalama.Compiler
+  summary: >-
+    Gets the service provider that <xref href="Metalama.Compiler.ISourceTransformerWithServices.InitializeServices(Metalama.Compiler.InitializeServicesContext)" data-throw-if-not-resolved="false"></xref> returned for the
+
+    current compilation, or <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> if no transformer implements
+
+    <xref href="Metalama.Compiler.ISourceTransformerWithServices" data-throw-if-not-resolved="false"></xref>. A transformer uses this property to resolve the services that it
+
+    created for the compilation, for instance a per-project telemetry context.
+  example: []
+  syntax:
+    content: public IServiceProvider? Services { get; }
+    parameters: []
+    return:
+      type: System.IServiceProvider
+    content.vb: Public ReadOnly Property Services As IServiceProvider
+  overload: Metalama.Compiler.TransformerContext.Services*
 - uid: Metalama.Compiler.TransformerContext.Resources
   commentId: P:Metalama.Compiler.TransformerContext.Resources
   id: Resources

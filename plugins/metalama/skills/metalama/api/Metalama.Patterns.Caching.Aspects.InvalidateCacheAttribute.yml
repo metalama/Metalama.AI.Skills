@@ -39,6 +39,8 @@ items:
     <p>For imperative invalidation without an aspect, use the <xref href="Metalama.Patterns.Caching.CachingServiceExtensions.Invalidate%60%602(Metalama.Patterns.Caching.ICachingService%2cSystem.Func%7b%60%601%2c%60%600%7d%2c%60%601)" data-throw-if-not-resolved="false"></xref>
 
     method or the <xref href="Metalama.Patterns.Caching.CachingServiceExtensions.InvalidateAsync%60%602(Metalama.Patterns.Caching.ICachingService%2cSystem.Func%7b%60%601%2c%60%600%7d%2c%60%601%2cSystem.Threading.CancellationToken)" data-throw-if-not-resolved="false"></xref> method.</p>
+
+    <p>An invalidation removes only the items that are in the cache when it runs. When a value is being computed during the invalidation, this value is stored afterwards and can be stale until it expires or is invalidated again. See <a href="@caching-invalidation">@caching-invalidation</a> for details.</p>
   example: []
   syntax:
     content: >-
@@ -366,7 +368,7 @@ items:
     several methods of the same name.
   example: []
   syntax:
-    content: public bool AllowMultipleOverloads { get; set; }
+    content: public bool AllowMultipleOverloads { get; init; }
     parameters: []
     return:
       type: System.Boolean
